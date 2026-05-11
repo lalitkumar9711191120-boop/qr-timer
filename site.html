@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20 Second Countdown</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #111827, #1f2937);
+      font-family: Arial, sans-serif;
+      color: white;
+      flex-direction: column;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255,255,255,0.08);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    #timer {
+      font-size: 5rem;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      color: #22c55e;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>QR Countdown Timer</h1>
+    <div id="timer">20</div>
+    <button onclick="startTimer()">Start Countdown</button>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    let countdown;
+
+    function startTimer() {
+      clearInterval(countdown);
+
+      let timeLeft = 20;
+      document.getElementById('timer').textContent = timeLeft;
+      document.getElementById('message').textContent = '';
+
+      countdown = setInterval(() => {
+        timeLeft--;
+        document.getElementById('timer').textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(countdown);
+
+          const components = [
+            'Resistor',
+            'Capacitor',
+            'LED',
+            'Diode',
+            'Transistor',
+            'Relay',
+            'Servo Motor',
+            'LDR Sensor'
+          ];
+
+          const randomComponent = components[Math.floor(Math.random() * components.length)];
+
+          alert('Your component is: ' + randomComponent);
+
+          document.getElementById('message').textContent = 'Component Selected: ' + randomComponent;
+        }
+      }, 1000);
+    }
+  </script>
+
+  <!--
+    HOW TO USE:
+
+    1. Save this file as index.html
+    2. Upload it to:
+       - GitHub Pages
+       - Netlify
+       - Vercel
+       - Firebase Hosting
+
+    3. Copy your website URL.
+
+    4. Generate a QR code using:
+       https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=YOUR_LINK
+
+       Example:
+       https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://example.com
+
+    5. Open the QR image and download it.
+  -->
+</body>
+</html>
